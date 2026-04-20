@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wolf Barbershop | Barbería en Zaragoza</title>
+    <meta name="description" content="Wolf Barbershop, tu barbería de confianza en Zaragoza. Cortes de pelo clásicos, modernos y arreglos de barba. Valoración de 4.8 estrellas.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#D4AF37',
+                            dark: '#121212',
+                            gray: '#1E1E1E',
+                            light: '#F3F4F6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Roboto', sans-serif; background-color: #121212; color: #F3F4F6; }
+        h1, h2, h3, h4, h5, h6, .nav-link { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        
+        /* Banner de Cookies */
+        #cookie-banner {
+            transition: transform 0.3s ease-in-out;
+            transform: translateY(100%);
+        }
+        #cookie-banner.show {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-brand-light antialiased flex flex-col min-h-screen">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-brand-dark/95 backdrop-blur border-b border-brand-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="showPage('home')">
+                    <i data-lucide="scissors" class="text-brand-gold h-8 w-8 mr-2"></i>
+                    <span class="font-heading font-bold text-2xl tracking-wider">WOLF BARBERSHOP</span>
+                </div>
+                
+                <!-- Menú Desktop -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="showPage('home')" class="nav-link hover:text-brand-gold transition duration-300">Inicio</button>
+                    <button onclick="scrollToSection('servicios')" class="nav-link hover:text-brand-gold transition duration-300">Servicios</button>
+                    <button onclick="scrollToSection('contacto')" class="nav-link hover:text-brand-gold transition duration-300">Contacto</button>
+                    <a href="tel:614553420" class="bg-brand-gold text-black px-6 py-2 rounded font-heading font-bold hover:bg-yellow-500 transition duration-300 flex items-center">
+                        <i data-lucide="phone" class="w-4 h-4 mr-2"></i> Reservar
+                    </a>
+                </div>
+
+                <!-- Menú Móvil Botón -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-light hover:text-brand-gold focus:outline-none">
+                        <i data-lucide="menu" class="h-8 w-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-gray border-t border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <button onclick="showPage('home')" class="block px-3 py-2 text-base font-heading hover:text-brand-gold w-full text-left">Inicio</button>
+                <button onclick="scrollToSection('servicios')" class="block px-3 py-2 text-base font-heading hover:text-brand-gold w-full text-left">Servicios</button>
+                <button onclick="scrollToSection('contacto')" class="block px-3 py-2 text-base font-heading hover:text-brand-gold w-full text-left">Contacto</button>
+                <a href="tel:614553420" class="block px-3 py-2 text-base font-heading text-brand-gold font-bold w-full text-left">Llamar: 614 55 34 20</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main id="main-content" class="flex-grow pt-20">
+
+        <!-- PÁGINA: INICIO -->
+        <div id="page-home" class="page-view block">
+            
+            <!-- Hero Section -->
+            <section class="relative bg-brand-dark h-[80vh] flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Fondo Barbería" class="w-full h-full object-cover opacity-30">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/50 to-transparent"></div>
+                </div>
+                
+                <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-10">
+                    <div class="flex justify-center items-center mb-4 space-x-1">
+                        <div class="flex text-brand-gold">
+                            <i data-lucide="star" class="fill-current w-6 h-6"></i>
+                            <i data-lucide="star" class="fill-current w-6 h-6"></i>
+                            <i data-lucide="star" class="fill-current w-6 h-6"></i>
+                            <i data-lucide="star" class="fill-current w-6 h-6"></i>
+                            <i data-lucide="star" class="fill-current w-6 h-6 w-5 h-5" style="clip-path: inset(0 20% 0 0);"></i>
+                        </div>
+                        <span class="text-white text-lg font-bold ml-2">4.8 <span class="text-gray-400 font-normal text-sm">(151 reseñas)</span></span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-heading font-bold text-white mb-6 tracking-wide uppercase">Tu estilo, <span class="text-brand-gold">nuestra manada</span></h1>
+                    <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">La barbería de referencia en Zaragoza. Combinamos la técnica clásica con las tendencias más modernas para ofrecerte un corte impecable.</p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="tel:614553420" class="bg-brand-gold text-black px-8 py-4 rounded font-heading font-bold text-xl hover:bg-yellow-500 transition duration-300 flex items-center justify-center">
+                            <i data-lucide="phone-call" class="mr-2"></i> Pide tu cita ahora
+                        </a>
+                        <button onclick="scrollToSection('contacto')" class="border border-brand-gold text-brand-gold px-8 py-4 rounded font-heading font-bold text-xl hover:bg-brand-gold hover:text-black transition duration-300">
+                            Cómo llegar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats / Info Bar -->
+            <section class="bg-brand-gold text-black py-8">
+                <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-black/20">
+                    <div class="p-4 flex flex-col items-center">
+                        <i data-lucide="map-pin" class="w-8 h-8 mb-2"></i>
+                        <h3 class="font-heading font-bold text-xl mb-1">Ubicación</h3>
+                        <p>C. de Juan Pablo Bonet, 20<br>50006 Zaragoza</p>
+                    </div>
+                    <div class="p-4 flex flex-col items-center">
+                        <i data-lucide="clock" class="w-8 h-8 mb-2"></i>
+                        <h3 class="font-heading font-bold text-xl mb-1">Horario</h3>
+                        <p>Mañanas: 10:00 - 14:00<br>Tardes: 17:00 - 20:30</p>
+                    </div>
+                    <div class="p-4 flex flex-col items-center">
+                        <i data-lucide="star" class="w-8 h-8 mb-2"></i>
+                        <h3 class="font-heading font-bold text-xl mb-1">Valoración</h3>
+                        <p>4.8 / 5 Estrellas<br>Basado en 151 reseñas</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Servicios -->
+            <section id="servicios" class="py-20 bg-brand-dark">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl md:text-5xl font-heading font-bold text-white mb-4">Nuestros <span class="text-brand-gold">Servicios</span></h2>
+                        <div class="w-24 h-1 bg-brand-gold mx-auto"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                        <!-- Servicio 1 -->
+                        <div class="flex justify-between items-center border-b border-gray-800 pb-4">
+                            <div>
+                                <h3 class="text-xl font-heading font-bold text-white">Corte Clásico / Moderno</h3>
+                                <p class="text-gray-400 text-sm mt-1">Asesoramiento, lavado, corte y peinado con productos premium.</p>
+                            </div>
+                            <div class="text-2xl font-bold text-brand-gold font-heading">15€</div>
+                        </div>
+                        
+                        <!-- Servicio 2 -->
+                        <div class="flex justify-between items-center border-b border-gray-800 pb-4">
+                            <div>
+                                <h3 class="text-xl font-heading font-bold text-white">Arreglo de Barba Spa</h3>
+                                <p class="text-gray-400 text-sm mt-1">Ritual de toalla caliente, perfilado a navaja, aceites y aftershave.</p>
+                            </div>
+                            <div class="text-2xl font-bold text-brand-gold font-heading">12€</div>
+                        </div>
+
+                        <!-- Servicio 3 -->
+                        <div class="flex justify-between items-center border-b border-gray-800 pb-4">
+                            <div>
+                                <h3 class="text-xl font-heading font-bold text-white">Combo Wolf (Corte + Barba)</h3>
+                                <p class="text-gray-400 text-sm mt-1">La experiencia completa. Tu estilo al máximo nivel.</p>
+                            </div>
+                            <div class="text-2xl font-bold text-brand-gold font-heading">25€</div>
+                        </div>
+
+                        <!-- Servicio 4 -->
+                        <div class="flex justify-between items-center border-b border-gray-800 pb-4">
+                            <div>
+                                <h3 class="text-xl font-heading font-bold text-white">Corte Niño (Hasta 12 años)</h3>
+                                <p class="text-gray-400 text-sm mt-1">Para los pequeños de la manada. Con paciencia y estilo.</p>
+                            </div>
+                            <div class="text-2xl font-bold text-brand-gold font-heading">12€</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Reseñas -->
+            <section class="py-20 bg-brand-gray">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl md:text-4xl font-heading font-bold text-white mb-4">Lo que dice la <span class="text-brand-gold">Manada</span></h2>
+                        <p class="text-gray-400">Gracias a nuestros clientes por el 4.8 sobre 5 basado en 151 opiniones en Google.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-brand-dark p-6 rounded-lg border border-gray-800">
+                            <div class="flex text-brand-gold mb-4">
+                                <i data-lucide="star" class="fill-current w-5 h-5"></i><i data-lucide="star" class="fill-current w-5 h-5"></i><i data-lucide="star" class="fill-current w-5 h-5"></i><i data-lucide="star" class="fill-current w-5 h-5"></i><i data-lucide="star" class="fill-current w-5 h-5"></i>
+                            </div>
+                            <p class="text-gray-300 italic mb-4">"Trato excelente y corte perfecto. Se nota que son profesionales y cuidan cada detalle. El local tiene un ambiente inmejorable."</p>
+                            <p class="text-brand-gold font-heading">— Carlos M.</p>
+                        </div>
+                        <div class="bg-brand-dark p-6 rounded-lg border border-gray-800">
+                            <div class="flex text-brand-gold mb-4">
+                                <i data-lucide="star" class="fill-current w-5 h-5"></i><i data-lucide="star" class="fill-current w-5 h-5"></i><i data-lucide="star" class="fill-current w-5 h-5"></i><i data-lucide="star" class="fill-current w-5 h-5"></i><i data-lucide="star" class="fill-current w-5 h-5"></i>
+                            </div>
+                            <p class="text-gray-300 italic mb-4">"La mejor barbería de Zaragoza sin duda. El arreglo de barba con toalla caliente es una pasada. Recomendadísimo."</p>
+                            <p class="text-brand-gold font-heading">— David G.</p>
+                        </div>
+                        <div class="bg-brand-dark p-6 rounded-lg border border-gray-800">
+                            <div class="flex text-brand-gold mb-4">
+                                <i data-lucide="star" class="fill-current w-5 h-5"></i><i data-lucide="star" class="fill-current w-5 h-5"></i><i data-lucide="star" class="fill-current w-5 h-5"></i><i data-lucide="star" class="fill-current w-5 h-5"></i><i data-lucide="star" class="w-5 h-5"></i>
+                            </div>
+                            <p class="text-gray-300 italic mb-4">"Llevé a mi hijo y tuvieron muchísima paciencia con él. El corte quedó chulísimo. Volveremos seguro."</p>
+                            <p class="text-brand-gold font-heading">— Miguel A.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contacto y Mapa -->
+            <section id="contacto" class="py-20 bg-brand-dark border-t border-gray-800">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <!-- Info -->
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-heading font-bold text-white mb-6">Visítanos o <span class="text-brand-gold">Contáctanos</span></h2>
+                            <p class="text-gray-400 mb-8">Estamos en pleno centro para ofrecerte el mejor servicio. Llámanos para reservar tu cita o pásate a saludarnos.</p>
+                            
+                            <ul class="space-y-6">
+                                <li class="flex items-start">
+                                    <div class="bg-brand-gray p-3 rounded-full mr-4 text-brand-gold">
+                                        <i data-lucide="map-pin" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-heading text-lg font-bold">Dirección</h4>
+                                        <p class="text-gray-400">C. de Juan Pablo Bonet, 20<br>50006 Zaragoza, España</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="bg-brand-gray p-3 rounded-full mr-4 text-brand-gold">
+                                        <i class="w-6 h-6" data-lucide="phone"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-heading text-lg font-bold">Teléfono</h4>
+                                        <p class="text-brand-gold font-bold text-xl mt-1">614 55 34 20</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="bg-brand-gray p-3 rounded-full mr-4 text-brand-gold">
+                                        <i class="w-6 h-6" data-lucide="clock"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-heading text-lg font-bold">Horario Comercial</h4>
+                                        <p class="text-gray-400">Lunes - Viernes:<br>10:00 - 14:00 | 17:00 - 20:30</p>
+                                        <p class="text-gray-400 mt-2">Sábados:<br>10:00 - 14:00 (Tardes cerrado)</p>
+                                        <p class="text-gray-400 mt-2">Domingos: Cerrado</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Mapa Placeholder (Google Maps Embed) -->
+                        <div class="bg-brand-gray p-2 rounded-lg h-[400px] relative overflow-hidden">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2981.423985392265!2d-0.8878584234551101!3d41.64654927126749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd5914ed0b2efd49%3A0xa1b2c3d4e5f6g7h8!2sC.%20de%20Juan%20Pablo%20Bonet%2C%2020%2C%2050006%20Zaragoza!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                class="rounded opacity-80 hover:opacity-100 transition-opacity">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PÁGINA: AVISO LEGAL -->
+        <div id="page-aviso-legal" class="page-view hidden py-20 px-4 max-w-4xl mx-auto">
+            <h1 class="text-4xl font-heading font-bold text-brand-gold mb-8">Aviso Legal</h1>
+            <div class="prose prose-invert max-w-none text-gray-300 space-y-4">
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">1. Datos identificativos</h2>
+                <p>En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, a continuación se reflejan los siguientes datos: el titular de dominio web es <strong>Wolf Barbershop</strong> (en adelante, la Empresa), con domicilio a estos efectos en C. de Juan Pablo Bonet, 20, 50006 Zaragoza. Correo electrónico de contacto: contacto@wolfbarbershop.com. Teléfono: 614 55 34 20.</p>
+                
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">2. Usuarios</h2>
+                <p>El acceso y/o uso de este portal atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas. Las citadas Condiciones serán de aplicación independientemente de las Condiciones Generales de Contratación que en su caso resulten de obligado cumplimiento.</p>
+                
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">3. Uso del portal</h2>
+                <p>La web proporciona el acceso a multitud de informaciones, servicios, programas o datos (en adelante, "los contenidos") en Internet pertenecientes a la Empresa o a sus licenciantes a los que el USUARIO pueda tener acceso. El USUARIO asume la responsabilidad del uso del portal. El USUARIO se compromete a hacer un uso adecuado de los contenidos y servicios que la Empresa ofrece a través de su portal.</p>
+                
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">4. Propiedad intelectual e industrial</h2>
+                <p>La Empresa por sí o como cesionaria, es titular de todos los derechos de propiedad intelectual e industrial de su página web, así como de los elementos contenidos en la misma (a título enunciativo, imágenes, sonido, audio, vídeo, software o textos; marcas o logotipos, combinaciones de colores, estructura y diseño, selección de materiales usados, programas de ordenador necesarios para su funcionamiento, acceso y uso, etc.), titularidad de la Empresa o bien de sus licenciantes. Todos los derechos reservados.</p>
+                
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">5. Exclusión de garantías y responsabilidad</h2>
+                <p>La Empresa no se hace responsable, en ningún caso, de los daños y perjuicios de cualquier naturaleza que pudieran ocasionar, a título enunciativo: errores u omisiones en los contenidos, falta de disponibilidad del portal o la transmisión de virus o programas maliciosos o lesivos en los contenidos, a pesar de haber adoptado todas las medidas tecnológicas necesarias para evitarlo.</p>
+
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">6. Modificaciones</h2>
+                <p>La Empresa se reserva el derecho de efectuar sin previo aviso las modificaciones que considere oportunas en su portal, pudiendo cambiar, suprimir o añadir tanto los contenidos y servicios que se presten a través de la misma como la forma en la que éstos aparezcan presentados o localizados en su portal.</p>
+            </div>
+            <button onclick="showPage('home')" class="mt-10 inline-flex items-center text-brand-gold hover:text-white transition">
+                <i data-lucide="arrow-left" class="mr-2 w-4 h-4"></i> Volver al inicio
+            </button>
+        </div>
+
+        <!-- PÁGINA: POLÍTICA DE PRIVACIDAD -->
+        <div id="page-privacidad" class="page-view hidden py-20 px-4 max-w-4xl mx-auto">
+            <h1 class="text-4xl font-heading font-bold text-brand-gold mb-8">Política de Privacidad</h1>
+            <div class="prose prose-invert max-w-none text-gray-300 space-y-4">
+                <p>El responsable del tratamiento de los datos personales facilitados en la web es <strong>Wolf Barbershop</strong>, con domicilio en C. de Juan Pablo Bonet, 20, 50006 Zaragoza. En esta Política de Privacidad explicamos cómo recopilamos, utilizamos, compartimos y protegemos su información personal, conforme al Reglamento General de Protección de Datos (RGPD) y a la Ley Orgánica 3/2018 (LOPDGDD).</p>
+
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">1. Finalidad del tratamiento de los datos</h2>
+                <p>Tratamos los datos personales que nos facilita con las siguientes finalidades:</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Gestionar la reserva de citas y prestación de nuestros servicios de barbería.</li>
+                    <li>Atender a las consultas o peticiones recibidas a través de los canales de contacto habilitados (teléfono o medios digitales).</li>
+                    <li>Cumplir con las obligaciones legales aplicables a nuestra actividad.</li>
+                </ul>
+
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">2. Legitimación</h2>
+                <p>La base legal para el tratamiento de sus datos es la ejecución de un contrato o precontrato (al reservar cita), el consentimiento del interesado (al contactarnos para consultas) y el cumplimiento de obligaciones legales de facturación.</p>
+
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">3. Conservación de los datos</h2>
+                <p>Los datos personales proporcionados se conservarán mientras se mantenga la relación comercial o durante los años necesarios para cumplir con las obligaciones legales, o hasta que el interesado solicite su supresión.</p>
+
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">4. Destinatarios</h2>
+                <p>Los datos no se cederán a terceros salvo en los casos en que exista una obligación legal o sea estrictamente necesario para la gestión administrativa, fiscal y contable de la empresa (gestorías autorizadas).</p>
+
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">5. Derechos de los usuarios (Derechos ARCO)</h2>
+                <p>Cualquier persona tiene derecho a obtener confirmación sobre si en Wolf Barbershop estamos tratando datos personales que les conciernan, o no. Las personas interesadas tienen derecho a:</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Acceder a sus datos personales.</li>
+                    <li>Solicitar la rectificación de los datos inexactos.</li>
+                    <li>Solicitar su supresión cuando, entre otros motivos, los datos ya no sean necesarios para los fines que fueron recogidos.</li>
+                    <li>Solicitar la limitación de su tratamiento.</li>
+                    <li>Oponerse al tratamiento.</li>
+                    <li>A la portabilidad de los datos.</li>
+                </ul>
+                <p>Podrá ejercer sus derechos mediante comunicación escrita, acreditando su identidad, dirigida a nuestro establecimiento físico en C. de Juan Pablo Bonet, 20, 50006 Zaragoza.</p>
+            </div>
+            <button onclick="showPage('home')" class="mt-10 inline-flex items-center text-brand-gold hover:text-white transition">
+                <i data-lucide="arrow-left" class="mr-2 w-4 h-4"></i> Volver al inicio
+            </button>
+        </div>
+
+        <!-- PÁGINA: POLÍTICA DE COOKIES -->
+        <div id="page-cookies" class="page-view hidden py-20 px-4 max-w-4xl mx-auto">
+            <h1 class="text-4xl font-heading font-bold text-brand-gold mb-8">Política de Cookies</h1>
+            <div class="prose prose-invert max-w-none text-gray-300 space-y-4">
+                <p>En la web de <strong>Wolf Barbershop</strong> utilizamos cookies para facilitar el uso de nuestra página web. A continuación, le ofrecemos información detallada sobre qué son las cookies, para qué sirven, qué tipos utilizamos y cómo puede configurarlas o desactivarlas si lo desea.</p>
+
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">1. ¿Qué son las cookies?</h2>
+                <p>Las cookies son pequeños archivos de texto que se descargan en su equipo (ordenador o dispositivo móvil) al acceder a determinadas páginas web. Las cookies permiten a una página web, entre otras cosas, almacenar y recuperar información sobre los hábitos de navegación de un usuario o de su equipo y, dependiendo de la información que contengan y de la forma en que utilice su equipo, pueden utilizarse para reconocer al usuario.</p>
+
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">2. ¿Qué tipos de cookies utiliza esta página web?</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Cookies técnicas:</strong> Son aquellas que permiten al usuario la navegación a través de una página web, plataforma o aplicación y la utilización de las diferentes opciones o servicios que en ella existan (por ejemplo, controlar el tráfico y la comunicación de datos, recordar los elementos que integran un pedido, etc.).</li>
+                    <li><strong>Cookies de análisis:</strong> Son aquellas que, bien tratadas por nosotros o por terceros, nos permiten cuantificar el número de usuarios y así realizar la medición y análisis estadístico de la utilización que hacen los usuarios del servicio ofertado. (Ej. Google Analytics).</li>
+                </ul>
+
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">3. Revocación y eliminación de cookies</h2>
+                <p>Puede usted permitir, bloquear o eliminar las cookies instaladas en su equipo mediante la configuración de las opciones del navegador instalado en su ordenador:</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Google Chrome:</strong> Configuración -> Mostrar opciones avanzadas -> Privacidad -> Configuración de contenido.</li>
+                    <li><strong>Mozilla Firefox:</strong> Herramientas -> Opciones -> Privacidad -> Historial -> Configuración Personalizada.</li>
+                    <li><strong>Internet Explorer / Edge:</strong> Herramientas -> Opciones de Internet -> Privacidad -> Configuración.</li>
+                    <li><strong>Safari:</strong> Preferencias -> Seguridad.</li>
+                </ul>
+                <p>Para más información sobre navegadores móviles, consulte el manual de su dispositivo.</p>
+
+                <h2 class="text-2xl font-bold text-white mt-8 mb-4">4. Actualización de la Política de Cookies</h2>
+                <p>Es posible que actualicemos la Política de Cookies de nuestro Sitio Web, por ello le recomendamos revisar esta política cada vez que acceda con el objetivo de estar adecuadamente informado sobre cómo y para qué usamos las cookies.</p>
+            </div>
+            <button onclick="showPage('home')" class="mt-10 inline-flex items-center text-brand-gold hover:text-white transition">
+                <i data-lucide="arrow-left" class="mr-2 w-4 h-4"></i> Volver al inicio
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0a0a0a] border-t border-gray-800 py-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <div>
+                <div class="flex justify-center md:justify-start items-center mb-4">
+                    <i data-lucide="scissors" class="text-brand-gold h-6 w-6 mr-2"></i>
+                    <span class="font-heading font-bold text-xl tracking-wider">WOLF BARBERSHOP</span>
+                </div>
+                <p class="text-gray-500 text-sm">Tu barbería de confianza en Zaragoza. Estilo, profesionalidad y el mejor trato para el hombre moderno y clásico.</p>
+            </div>
+            
+            <div class="flex flex-col space-y-2">
+                <h4 class="font-heading text-white font-bold mb-2">Legal</h4>
+                <button onclick="showPage('page-aviso-legal')" class="text-gray-500 hover:text-brand-gold text-sm text-left mx-auto md:mx-0 w-fit">Aviso Legal</button>
+                <button onclick="showPage('page-privacidad')" class="text-gray-500 hover:text-brand-gold text-sm text-left mx-auto md:mx-0 w-fit">Política de Privacidad</button>
+                <button onclick="showPage('page-cookies')" class="text-gray-500 hover:text-brand-gold text-sm text-left mx-auto md:mx-0 w-fit">Política de Cookies</button>
+            </div>
+
+            <div class="flex flex-col items-center md:items-start">
+                <h4 class="font-heading text-white font-bold mb-4">Síguenos</h4>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-500 hover:text-brand-gold transition">
+                        <i data-lucide="instagram" class="w-6 h-6"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-brand-gold transition">
+                        <i data-lucide="facebook" class="w-6 h-6"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 mt-8 pt-8 border-t border-gray-900 text-center text-gray-600 text-sm">
+            &copy; 2026 Wolf Barbershop. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- Banner de Cookies -->
+    <div id="cookie-banner" class="fixed bottom-0 w-full bg-brand-gray border-t border-brand-gold/30 p-4 z-50 shadow-2xl flex flex-col md:flex-row justify-between items-center gap-4 hidden">
+        <p class="text-sm text-gray-300">
+            Utilizamos cookies propias y de terceros para mejorar nuestros servicios y mostrarle publicidad relacionada con sus preferencias. Si continúa navegando, consideramos que acepta su uso. Puede obtener más información en nuestra <button onclick="showPage('page-cookies'); acceptCookies();" class="text-brand-gold underline">Política de Cookies</button>.
+        </p>
+        <div class="flex flex-shrink-0 gap-2">
+            <button onclick="acceptCookies()" class="bg-brand-gold text-black px-6 py-2 rounded font-bold text-sm hover:bg-yellow-500">Aceptar</button>
+            <button onclick="acceptCookies()" class="border border-gray-500 text-gray-300 px-6 py-2 rounded font-bold text-sm hover:bg-gray-700">Rechazar</button>
+        </div>
+    </div>
+
+    <!-- Script de Inicialización y Lógica -->
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        // Lógica del menú móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Navegación estilo SPA
+        function showPage(pageId) {
+            // Si pasan 'home', el id real es 'page-home'
+            const targetId = pageId === 'home' ? 'page-home' : pageId;
+            
+            // Ocultar todas las páginas
+            document.querySelectorAll('.page-view').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            // Mostrar la seleccionada
+            const targetEl = document.getElementById(targetId);
+            if(targetEl) {
+                targetEl.classList.remove('hidden');
+                targetEl.classList.add('block');
+            }
+
+            // Ocultar menú móvil si está abierto
+            menu.classList.add('hidden');
+            
+            // Volver arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navegación con scroll hacia secciones dentro del Home
+        function scrollToSection(sectionId) {
+            // Asegurarnos de que estamos en el home primero
+            showPage('home');
+            
+            // Pequeño timeout para dar tiempo a que el home sea visible
+            setTimeout(() => {
+                const element = document.getElementById(sectionId);
+                if (element) {
+                    // Restamos 80px por la altura del navbar fijo
+                    const y = element.getBoundingClientRect().top + window.scrollY - 80;
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                }
+            }, 100);
+        }
+
+        // Lógica básica del Banner de Cookies
+        document.addEventListener("DOMContentLoaded", () => {
+            if (!localStorage.getItem('cookiesAccepted')) {
+                const banner = document.getElementById('cookie-banner');
+                banner.classList.remove('hidden');
+                setTimeout(() => banner.classList.add('show'), 500);
+            }
+        });
+
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            const banner = document.getElementById('cookie-banner');
+            banner.classList.remove('show');
+            setTimeout(() => banner.classList.add('hidden'), 300);
+        }
+    </script>
+</body>
+</html>
